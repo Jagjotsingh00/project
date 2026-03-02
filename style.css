@@ -1,0 +1,32 @@
+.container {
+  height: 90vh;
+  width: 100vw;
+  background-color: pink;
+  display: flex;
+}
+#options {
+  height: 100%;
+  width: 50%;
+  background-color: aquamarine;
+}
+.preview {
+  height: 100%;
+  width: 50%;
+  background-color: black;
+  color: white;
+}
+.option-btn {
+  width: 50%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #eee;
+  cursor: pointer;
+  text-align: left;
+}
+
+.option-btn.active {
+  background: #007bff;
+  color: white;
+}
