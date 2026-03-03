@@ -1,4 +1,4 @@
-const options = document.getElementById("options");
+// const options = document.getElementById("options");
 
 // const ramDiv = document.createElement("div");
 
@@ -67,6 +67,14 @@ const options = document.getElementById("options");
 // colorDiv.appendChild(colorBtn2)
 // colorDiv.appendChild(document.createElement("br"))
 
+const state = {
+  ram: null,
+  storage: null,
+  color: null,
+};
+
+const options = document.getElementById("options");
+
 const section = (title, divClassName, btn) => {
   let sectiondiv = document.createElement("div");
   sectiondiv.className = divClassName;
@@ -77,27 +85,80 @@ const section = (title, divClassName, btn) => {
 
   btn.forEach((i) => {
     const button = document.createElement("button");
-    button.innerText = i;
+    button.innerText = `${i.name} (+₹${i.price})`;
+    button.value = i.price;
     button.classList.add("option-btn", divClassName);
-    // button.className = divClassName
     sectiondiv.appendChild(button);
     button.style.display = "block";
 
-    // const ramButtons = document.querySelectorAll(".option-btn".divClassName);
-    const buttons = document.querySelectorAll(`.option-btn, .${divClassName}`);
-    buttons.forEach((btn1) => {
-      btn1.addEventListener("click", () => {
-        buttons.forEach((btn2) => {
-          btn2.classList.remove("active");
-        });
-        btn1.classList.add("active");
+    button.addEventListener("click", () => {
+      const buttons = document.querySelectorAll(`.option-btn.${divClassName}`);
+      buttons.forEach((btn) => {
+        btn.classList.remove("active");
       });
+      button.classList.add("active");
+
+      state[divClassName] = i;
+      
+      console.log(calculate());
+      updateSummary()
     });
   });
   options.appendChild(sectiondiv);
 };
 
-section("RAM", "ram", ["8GB (+₹0)", "16GB (+₹8000)", "32GB (+₹16000)"]);
-section("STORAGE", "storage", ["256GB (+₹0)", "512GB (+₹5000)"]);
-section("COLOR", "color", ["silver (+₹0)", "Black (+₹2000)"]);
-console.log(section);
+section("RAM", "ram", [
+  { name: "8GB", price: 0 },
+  { name: "16GB", price: 8000 },
+  { name: "32GB", price: 16000 },
+]);
+section("STORAGE", "storage", [
+  { name: "256GB", price: 0 },
+  { name: "512GB", price: 5000 },
+]);
+section("COLOR", "color", [
+  { name: "silver", price: 0 },
+  { name: "Black", price: 8000 },
+]);
+// console.log(section);
+
+const calculate = () => {
+  const baseModelValue = 50000;
+  let total = baseModelValue;
+  const activeButtons = document.querySelectorAll(".option-btn.active");
+
+  activeButtons.forEach((btn) => {
+    total = total + Number(btn.value);
+  });
+  document.getElementById("price").innerText = total;
+  return total;
+};
+
+const updateSummary = () => {
+
+  summary.innerHTML = "";
+
+  const ramLi= document.createElement("li");
+  if (state.ram) {
+    ramLi.innerText = "ram: " + state.ram.name;
+  } else {
+    ramLi.innerText = "ram: ";
+  }
+  summary.appendChild(ramLi);
+
+  const storageLi = document.createElement("li");
+  if (state.storage) {
+    storageLi.innerText = "storage: " + state.storage.name;
+  } else {
+    storageLi.innerText = "storage: ";
+  }
+  summary.appendChild(storageLi);
+
+  const colorLi = document.createElement("li");
+  if (state.color) {
+    colorLi.innerText = "color: " + state.color.name;
+  } else {
+    colorLi.innerText = "color: ";
+  }
+  summary.appendChild(colorLi);
+};
