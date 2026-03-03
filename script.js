@@ -78,23 +78,26 @@ const section = (title, divClassName, btn) => {
   sectiondiv.appendChild(heading);
 
   btn.forEach((i) => {
+    // i =  { name: "8GB", price: 0 }
     const button = document.createElement("button");
     button.innerText = `${i.name} (+₹${i.price})`;
     button.value = i.price;
     button.classList.add("option-btn", divClassName);
-    sectiondiv.appendChild(button);
     button.style.display = "block";
+    sectiondiv.appendChild(button);
 
     button.addEventListener("click", () => {
       const buttons = document.querySelectorAll(`.option-btn.${divClassName}`);
+      
       buttons.forEach((btn) => {
         btn.classList.remove("active");
       });
       button.classList.add("active");
 
       state[divClassName] = i;
-
-      console.log(calculate());
+      // console.log(state);
+      // ram =  { name: "8GB", price: 0 }
+      calculate()
       updateSummary();
     });
   });
@@ -117,15 +120,13 @@ section("COLOR", "color", [
 // console.log(section);
 
 const calculate = () => {
-  const baseModelValue = 50000;
-  let total = baseModelValue;
+  let total = 50000;
   const activeButtons = document.querySelectorAll(".option-btn.active");
 
   activeButtons.forEach((btn) => {
-    total = total + Number(btn.value);
+    total += Number(btn.value);
   });
   document.getElementById("price").innerText = total;
-  return total;
 };
 
 const state = {
@@ -137,38 +138,32 @@ const state = {
 const updateSummary = () => {
   summary.innerHTML = "";
 
-  const ramLi = document.createElement("li");
   if (state.ram) {
+    const ramLi = document.createElement("li");
     ramLi.innerText = "ram: " + state.ram.name;
-  } else {
-    ramLi.innerText = "ram: ";
+    summary.appendChild(ramLi);
   }
-  summary.appendChild(ramLi);
 
-  const storageLi = document.createElement("li");
   if (state.storage) {
+    const storageLi = document.createElement("li");
     storageLi.innerText = "storage: " + state.storage.name;
-  } else {
-    storageLi.innerText = "storage: ";
-  }
-  summary.appendChild(storageLi);
+    summary.appendChild(storageLi);
+  } 
 
-  const colorLi = document.createElement("li");
   if (state.color) {
+    const colorLi = document.createElement("li");
     colorLi.innerText = "color: " + state.color.name;
-  } else {
-    colorLi.innerText = "color: ";
+    summary.appendChild(colorLi);
   }
-  summary.appendChild(colorLi);
 
   if (
-    state.ram !== null &&
-    state.storage !== null &&
-    state.ram.name === "8GB" ||
-    state.ram.name === "16GB" &&
-    state.storage.name === "512GB"
+    (state.ram !== null &&
+      state.storage !== null &&
+      state.ram.name === "8GB") ||
+    (state.ram.name === "16GB" && state.storage.name === "512GB")
   ) {
     alert("This combination is not available");
   }
   return;
 };
+
