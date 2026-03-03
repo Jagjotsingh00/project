@@ -67,12 +67,6 @@
 // colorDiv.appendChild(colorBtn2)
 // colorDiv.appendChild(document.createElement("br"))
 
-const state = {
-  ram: null,
-  storage: null,
-  color: null,
-};
-
 const options = document.getElementById("options");
 
 const section = (title, divClassName, btn) => {
@@ -99,9 +93,9 @@ const section = (title, divClassName, btn) => {
       button.classList.add("active");
 
       state[divClassName] = i;
-      
+
       console.log(calculate());
-      updateSummary()
+      updateSummary();
     });
   });
   options.appendChild(sectiondiv);
@@ -134,11 +128,16 @@ const calculate = () => {
   return total;
 };
 
-const updateSummary = () => {
+const state = {
+  ram: null,
+  storage: null,
+  color: null,
+};
 
+const updateSummary = () => {
   summary.innerHTML = "";
 
-  const ramLi= document.createElement("li");
+  const ramLi = document.createElement("li");
   if (state.ram) {
     ramLi.innerText = "ram: " + state.ram.name;
   } else {
@@ -161,4 +160,15 @@ const updateSummary = () => {
     colorLi.innerText = "color: ";
   }
   summary.appendChild(colorLi);
+
+  if (
+    state.ram !== null &&
+    state.storage !== null &&
+    state.ram.name === "8GB" ||
+    state.ram.name === "16GB" &&
+    state.storage.name === "512GB"
+  ) {
+    alert("This combination is not available");
+  }
+  return;
 };
